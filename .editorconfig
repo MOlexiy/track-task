@@ -9,3 +9,34 @@ indent_size = 4
 
 [*.{json,yml,yaml,csproj,props}]
 indent_size = 2
+
+[*.cs]
+# Formatting & style preferences
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:suggestion
+dotnet_sort_system_directives_first = true
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_readonly_field = true:warning
+
+# Naming conventions
+dotnet_naming_rule.private_fields_underscore.severity = suggestion
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_prefix
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_fields.required_modifiers = readonly
+
+dotnet_naming_style.underscore_prefix.required_prefix = _
+dotnet_naming_style.underscore_prefix.capitalization = camel_case
+
+# Pragmatic suppressions for EF Core / ASP.NET Core patterns
+dotnet_diagnostic.CA1062.severity = none
+dotnet_diagnostic.CA1711.severity = none
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA2007.severity = none
+
+[src/TrackTask.Infrastructure/Persistence/Migrations/*.cs]
+generated_code = true

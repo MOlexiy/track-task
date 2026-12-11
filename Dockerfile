@@ -3,6 +3,7 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
 COPY Directory.Build.props ./
+COPY .editorconfig ./
 COPY TrackTask.sln ./
 COPY src/TrackTask.Domain/TrackTask.Domain.csproj src/TrackTask.Domain/
 COPY src/TrackTask.Application/TrackTask.Application.csproj src/TrackTask.Application/
